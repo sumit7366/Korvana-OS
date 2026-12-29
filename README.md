@@ -46,14 +46,18 @@ This repository includes scripts to build a lightweight, bootable **Korvana OS**
 ### Push to a New Repository & Release an ISO
 
 ```bash
-git remote set-url origin https://github.com/<your-username>/<new-repo>.git
+git remote set-url origin https://github.com/sumit7366/Korvana-OS.git
 git add .
-git commit -m "Release Korvana OS"
-git push -u origin main
+git commit -m "Fix: Add ISO thunar/usb support and Android launcher permissions"
+git push origin main
 
 # Trigger automatic ISO build & GitHub Release
 git tag v1.0.0
 git push origin v1.0.0
+
+# Launcher APK release karne ke liye:
+git tag launcher-v1.0.0
+git push origin launcher-v1.0.0
 ```
 
 Once the tag is pushed, monitor the build in the **Actions** tab and download the `.iso` file from **Releases**.

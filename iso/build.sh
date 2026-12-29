@@ -35,6 +35,9 @@ curl
 network-manager
 pulseaudio
 pavucontrol
+thunar
+gvfs
+udisks2
 htop
 git
 EOF
