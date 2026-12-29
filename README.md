@@ -71,6 +71,8 @@ Once the tag is pushed, monitor the build in the **Actions** tab and download th
 
 ## Links & Releases
 
+- **Documentation Hub:** [docs/README.md](docs/README.md)
+- **Roadmap & Architecture:** [ROADMAP.md](ROADMAP.md)
 - **Repository:** https://github.com/sumit7366/Korvana-OS
 - **Releases (ISO & Android APK):** https://github.com/sumit7366/Korvana-OS/releases
 - **Issues & Feature Requests:** https://github.com/sumit7366/Korvana-OS/issues
