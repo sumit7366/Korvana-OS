@@ -1,0 +1,212 @@
+/**
+ * korvana OS Memory Management Utilities
+ * 
+ * Organizes storage into two tiers:
+ * - Soft Memory: Preferences and UI state (safe to reset)
+ * - Hard Memory: Core data like filesystem (dangerous to reset)
+ */
+
+// Storage key prefixes/names
+export const STORAGE_KEYS = {
+    // Soft memory keys (preferences, safe to forget)
+    SETTINGS: 'safe-os-settings', // Prefix for user settings
+    DESKTOP_ICONS: 'safe-os-desktop-positions',
+    SOUND: 'safe-os-sound-settings',
+    APP_PREFIX: 'safe-os-app-', // Pattern for app-specific storage
+    WINDOWS_PREFIX: 'safe-os-windows-', // Window sessions
+    SESSION_PREFIX: 'safe-session-', // Ephemeral session state (last paths, etc)
+    SYSTEM_CONFIG: 'safe-system-config', // Global system settings (Dev Mode, etc)
+    LANGUAGE: 'safe-system-language', // System Language
+    TERMINAL_HISTORY: 'safe-terminal-history-', // Command output history prefix
+    TERMINAL_INPUT: 'safe-terminal-input-', // Command input history prefix
+
+    // Hard memory keys (core data, dangerous to forget)
+    FILESYSTEM: 'safe-filesystem',
+    USERS: 'safe-users',
+    VERSION: 'safe-version',
+    INSTALLED_APPS: 'safe-installed-apps', // App Store installed apps
+
+    // Website specific memory
+    TRUSTMAIL_ACCOUNTS: 'trustmail_accounts', // Database of created accounts
+    TRUSTMAIL_CURRENT: 'global_mail_account', // Currently logged in user for the website
+    GLOBAL_MAILBOX: 'global_mailbox', // Legacy mailbox backup
+} as const;
+
+const MEMORY_CONFIG = {
+    soft: {
+        exact: [
+            STORAGE_KEYS.DESKTOP_ICONS,
+            STORAGE_KEYS.SOUND,
+            STORAGE_KEYS.SYSTEM_CONFIG,
+            STORAGE_KEYS.LANGUAGE,
+            STORAGE_KEYS.TRUSTMAIL_CURRENT // Website login is "soft"
+        ] as string[],
+        prefixes: [
+            STORAGE_KEYS.SETTINGS,
+            STORAGE_KEYS.APP_PREFIX,
+            STORAGE_KEYS.WINDOWS_PREFIX,
+            STORAGE_KEYS.SESSION_PREFIX,
+            STORAGE_KEYS.TERMINAL_HISTORY,
+            STORAGE_KEYS.TERMINAL_INPUT
+        ]
+    },
+    hard: {
+        exact: [
+            STORAGE_KEYS.FILESYSTEM,
+            STORAGE_KEYS.USERS,
+            STORAGE_KEYS.VERSION,
+            STORAGE_KEYS.INSTALLED_APPS,
+            STORAGE_KEYS.TRUSTMAIL_ACCOUNTS, // Account DB is "hard"
+            STORAGE_KEYS.GLOBAL_MAILBOX // Legacy data is "hard"
+        ] as string[],
+        prefixes: [] // Future proofing
+    }
+};
+
+/**
+ * Determines the type of memory a storage key belongs to via centralized config
+ */
+function getMemoryType(key: string): 'soft' | 'hard' | null {
+    // Check Hard Memory
+    if (MEMORY_CONFIG.hard.exact.includes(key)) return 'hard';
+    if (MEMORY_CONFIG.hard.prefixes.some(prefix => key.startsWith(prefix))) return 'hard';
+
+    // Check Soft Memory
+    if (MEMORY_CONFIG.soft.exact.includes(key)) return 'soft';
+    if (MEMORY_CONFIG.soft.prefixes.some(prefix => key.startsWith(prefix))) return 'soft';
+
+    return null;
+}
+
+/**
+ * Soft Reset - Clears all preferences and app states
+ * User will need to reconfigure settings, but no data is lost
+ */
+export function softReset(): void {
+    const keysToRemove: string[] = [];
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && getMemoryType(key) === 'soft') {
+            keysToRemove.push(key);
+        }
+    }
+
+    keysToRemove.forEach(key => localStorage.removeItem(key));
+    console.log(`Soft reset: Cleared ${keysToRemove.length} preference keys`);
+}
+
+/**
+ * Hard Reset - Clears everything including the filesystem
+ * This is destructive and will wipe all user data
+ */
+export function hardReset(): void {
+    const keysToRemove: string[] = [];
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key) {
+            const type = getMemoryType(key);
+            if (type === 'soft' || type === 'hard') {
+                keysToRemove.push(key);
+            }
+        }
+    }
+
+    keysToRemove.forEach(key => localStorage.removeItem(key));
+    console.log(`Hard reset: Cleared ${keysToRemove.length} total keys (including filesystem)`);
+}
+
+/**
+ * Get storage usage statistics
+ */
+export function getStorageStats(): {
+    softMemory: { keys: number; bytes: number };
+    hardMemory: { keys: number; bytes: number };
+    total: { keys: number; bytes: number };
+} {
+    let softKeys = 0;
+    let softBytes = 0;
+    let hardKeys = 0;
+    let hardBytes = 0;
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key) {
+            const type = getMemoryType(key);
+
+            if (type === 'soft' || type === 'hard') {
+                const value = localStorage.getItem(key) || '';
+                const bytes = new Blob([key + value]).size;
+
+                if (type === 'hard') {
+                    hardKeys++;
+                    hardBytes += bytes;
+                } else {
+                    softKeys++;
+                    softBytes += bytes;
+                }
+            }
+        }
+    }
+
+    return {
+        softMemory: { keys: softKeys, bytes: softBytes },
+        hardMemory: { keys: hardKeys, bytes: hardBytes },
+        total: { keys: softKeys + hardKeys, bytes: softBytes + hardBytes },
+    };
+}
+
+/**
+ * Format bytes to human readable string
+ */
+export function formatBytes(bytes: number): string {
+    if (bytes === 0) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
+}
+
+/**
+ * Check if a user has a saved window session
+ */
+export function hasSavedSession(username: string): boolean {
+    const key = `${STORAGE_KEYS.WINDOWS_PREFIX}${username}`;
+    return !!localStorage.getItem(key);
+}
+
+/**
+ * Clear a user's session (Windows + Ephemeral Data)
+ * Called on Logout
+ */
+export function clearSession(username: string): void {
+    // 1. Clear Window Session
+    const windowKey = `${STORAGE_KEYS.WINDOWS_PREFIX}${username}`;
+    localStorage.removeItem(windowKey);
+
+    // 2. Clear Session Data (Prefix includes username to support multiple users?)
+    // Note: STORAGE_KEYS.SESSION_PREFIX is 'safe-session-'. 
+    // We should assume session keys might be 'safe-session-USERNAME-key' or just global if single user active.
+    // For now, let's aggressively clear all session keys if we can't filter by user, 
+    // OR we standardize session keys to include username.
+
+    const keysToRemove: string[] = [];
+    const userSessionPrefix = `${STORAGE_KEYS.SESSION_PREFIX}${username}-`;
+
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(userSessionPrefix)) {
+            keysToRemove.push(key);
+        }
+    }
+
+    keysToRemove.forEach(k => localStorage.removeItem(k));
+
+    // 3. Clear Terminal History for this user
+    localStorage.removeItem(`${STORAGE_KEYS.TERMINAL_HISTORY}${username}`);
+    localStorage.removeItem(`${STORAGE_KEYS.TERMINAL_INPUT}${username}`);
+
+    console.log(`Cleared session for user: ${username} (${keysToRemove.length + 3} keys)`);
+}
+

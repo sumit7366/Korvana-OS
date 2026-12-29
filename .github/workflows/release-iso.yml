@@ -1,0 +1,51 @@
+name: Release Korvana OS ISO
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies & build Korvana OS
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install live-build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build squashfs-tools xorriso
+
+      - name: Build bootable ISO
+        run: |
+          chmod +x iso/build.sh iso/autostart.sh
+          VERSION="${GITHUB_REF_NAME#v}"
+          sudo bash iso/build.sh "${VERSION:-0.8.1}"
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: korvana-os-iso
+          path: korvana-os-*.iso
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: korvana-os-*.iso
+          generate_release_notes: true
