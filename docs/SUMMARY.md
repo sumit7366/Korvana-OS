@@ -31,4 +31,4 @@
 ***
 
 * [mental.os() Universe](https://instagram.com/mental.os)
-* [GitHub Community](https://github.com/mental-os/safe-OS.js/discussions)
+* [GitHub Community](https://github.com/sumit7366/Korvana-OS/discussions)

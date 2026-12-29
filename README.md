@@ -48,7 +48,7 @@ This repository includes scripts to build a lightweight, bootable **Korvana OS**
 ```bash
 git remote set-url origin https://github.com/sumit7366/Korvana-OS.git
 git add .
-git commit -m "Fix: Add ISO thunar/usb support and Android launcher permissions"
+git commit -m "Fix: Browser UI fixes"
 git push origin main
 
 # Trigger automatic ISO build & GitHub Release
@@ -69,6 +69,19 @@ Once the tag is pushed, monitor the build in the **Actions** tab and download th
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide Icons
 - **Desktop / ISO:** Electron, Debian Bookworm Minimal (`live-build`), Openbox, Flatpak, Wine
 
-## License
+## Links & Releases
 
-This project is licensed under the **AGPL-3.0** License. See [LICENSE](LICENSE) for details.
+- **Repository:** https://github.com/sumit7366/Korvana-OS
+- **Releases (ISO & Android APK):** https://github.com/sumit7366/Korvana-OS/releases
+- **Issues & Feature Requests:** https://github.com/sumit7366/Korvana-OS/issues
+
+## Contributors
+
+Thanks to everyone who contributes to **Korvana OS**! Contributors are automatically displayed below:
+
+[![Contributors](https://contrib.rocks/image?repo=sumit7366/Korvana-OS)](https://github.com/sumit7366/Korvana-OS/graphs/contributors)
+
+## Copyright & License
+
+Copyright © 2026 **Sumit Kumar (`sumit7366`) — Korvana OS**.  
+This project is licensed under the **GNU AGPL-3.0** License. See [LICENSE](LICENSE) for full terms.

@@ -7,7 +7,7 @@
       "nickname": "safe.os()",
       "license": "AGPL-3.0",
       "description": "A browser-based OS hacking simulator powered by web technology.",
-      "homepage": "https://github.com/sumit7366",
+      "homepage": "https://github.com/sumit7366/Korvana-OS",
       "keywords": [
             "browser-os",
             "hacking-simulator",
@@ -24,10 +24,10 @@
       ],
       "repository": {
             "type": "git",
-            "url": "git+https://github.com/sumit7366"
+            "url": "git+https://github.com/sumit7366/Korvana-OS.git"
       },
       "bugs": {
-            "url": "https://github.com/sumit7366"
+            "url": "https://github.com/sumit7366/Korvana-OS/issues"
       },
       "engines": {
             "node": ">=24.0.0"

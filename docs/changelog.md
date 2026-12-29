@@ -97,7 +97,7 @@ Onboarding experience upon "New Game", core apps functional without placeholders
 
 * Had to regres `react-day-picker` to 8.10.1 as 9.13.0 was newer than the requirement of shadcn library (that we depend of) and broke the functionality.
 
-No other new known issues reported in this release. You can contribute to the next release by [oppening an Issue](https://github.com/mental-os/safe-OS.js/issues) on the official [safe OS.js GitHub repository](https://github.com/mental-os/safe-OS.js).
+No other new known issues reported in this release. You can contribute to the next release by [oppening an Issue](https://github.com/sumit7366/Korvana-OS/issues) on the official [Korvana OS GitHub repository](https://github.com/sumit7366/Korvana-OS).
 
 </details>
 {% endupdate %}
@@ -144,7 +144,7 @@ Added functional Calendar app and adapted the system to accommodate.
 
 * Had to regres `react-day-picker` to 8.10.1 as 9.13.0 was newer than the requirement of shadcn library (that we depend of) and broke the functionality.
 
-No other new known issues reported in this release. You can contribute to the next release by [oppening an Issue](https://github.com/mental-os/safe-OS.js/issues) on the official [safe OS.js GitHub repository](https://github.com/mental-os/safe-OS.js).
+No other new known issues reported in this release. You can contribute to the next release by [oppening an Issue](https://github.com/sumit7366/Korvana-OS/issues) on the official [Korvana OS GitHub repository](https://github.com/sumit7366/Korvana-OS).
 
 </details>
 {% endupdate %}
@@ -187,7 +187,7 @@ UX quality of life enhancements for interacting with files visually.
 
 <summary>Know issues</summary>
 
-No new known issues reported in this release. You can contribute to the next release by [oppening an Issue](https://github.com/mental-os/safe-OS.js/issues) on the official [safe OS.js GitHub repository](https://github.com/mental-os/safe-OS.js).
+No new known issues reported in this release. You can contribute to the next release by [oppening an Issue](https://github.com/sumit7366/Korvana-OS/issues) on the official [Korvana OS GitHub repository](https://github.com/sumit7366/Korvana-OS).
 
 </details>
 {% endupdate %}

@@ -60,7 +60,7 @@ If you’re unsure where your idea fits, open a discussion. Exploration is encou
 1. Fork the repository
 2. Clone your fork locally (nightly branch):
    ```bash
-   git clone https://github.com/sumit7366/safe-OS.js.git
+   git clone https://github.com/sumit7366/Korvana-OS.git
    ```
 3. Create a feature branch:
    ```bash
@@ -105,7 +105,7 @@ Once credited, attribution is never removed, even if the project evolves or ente
 By submitting a contribution to korvana OS, you agree to the following:
 
 - You confirm that you wrote the contribution yourself or have the right to submit it.
-- You grant the project maintainer, **Cătălin-Robert Drăgoiu ([mental-os](https://github.com/mental-os))**, a perpetual, worldwide, royalty-free license to use, modify, distribute, and relicense your contribution as part of safe OS.js.
+- You grant the project maintainer, **Sumit Kumar ([sumit7366](https://github.com/sumit7366))**, a perpetual, worldwide, royalty-free license to use, modify, distribute, and relicense your contribution as part of Korvana OS.
 - You retain authorship of your contribution and continue to be credited for it.
 - Your contribution is licensed under the same open-source license as the project at the time it is accepted.
 

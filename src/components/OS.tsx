@@ -8,7 +8,7 @@ import { Settings } from './Settings';
 import { Photos } from './apps/Photos';
 import { Music } from './apps/Music';
 import { Messages } from './apps/Messages';
-import { Browser } from './apps/Browser';
+import { KorvanaBrowser } from './apps/KorvanaBrowser';
 import { Terminal } from './apps/Terminal';
 import { DevCenter } from './apps/DevCenter';
 import { Notepad } from './apps/Notepad';
@@ -216,8 +216,8 @@ export default function OS() {
                 content = <Mail owner={owner} />;
                 break;
             case 'browser':
-                title = 'Browser';
-                content = <Browser owner={owner} />;
+                title = 'Korvana Browser';
+                content = <KorvanaBrowser />;
                 break;
             case 'terminal':
                 title = 'Terminal';
@@ -264,7 +264,6 @@ export default function OS() {
 
     const openWindow = useCallback((type: string, data?: any) => {
         const externalApps: Record<string, string> = {
-            browser: 'https://www.google.com/',
             vscode: 'https://vscode.dev/',
             whatsapp: 'https://web.whatsapp.com/',
             word: 'https://word.office.com/',
